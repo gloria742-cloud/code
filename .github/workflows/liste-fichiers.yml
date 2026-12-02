@@ -13,9 +13,10 @@ jobs:
         run: ls
 
       - name: Installer PHP et PHPCS
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y php-codesniffer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: phpcs
 
       - name: Vérifier le code PHP
         run: phpcs src/
