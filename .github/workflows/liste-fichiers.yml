@@ -1,4 +1,16 @@
+name: Afficher les fichiers
 
+on: [push]
+
+jobs:
+  afficher-fichiers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Afficher les fichiers
+        run: ls
 name: Afficher les fichiers
 
 on: [push]
