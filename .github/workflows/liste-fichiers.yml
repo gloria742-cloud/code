@@ -11,3 +11,6 @@ jobs:
 
       - name: Afficher les fichiers
         run: ls
+
+      - name: Vérifier le code PHP
+        run: phpcs src/
