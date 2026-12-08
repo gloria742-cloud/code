@@ -1,7 +1,34 @@
+name: Tests E2E avec TestCafe
+
+on:
+  push:
+    branches: [main, master, check_tree]
+  pull_request:
+    branches: [main, master, check_tree]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        working-directory: tp-test-cafe
+        run: npm ci
+
       - name: Démarrer le serveur web
+        working-directory: tp-test-cafe
         run: |
           python3 -m http.server 3000 > /tmp/serveur.log 2>&1 &
           sleep 2
 
       - name: Lancer les tests TestCafe
+        working-directory: tp-test-cafe
         run: npx testcafe 'chrome:headless --no-sandbox' tests/formulaire.test.js
