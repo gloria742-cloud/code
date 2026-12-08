@@ -1,0 +1,7 @@
+      - name: Démarrer le serveur web
+        run: |
+          python3 -m http.server 3000 > /tmp/serveur.log 2>&1 &
+          sleep 2
+
+      - name: Lancer les tests TestCafe
+        run: npx testcafe 'chrome:headless --no-sandbox' tests/formulaire.test.js

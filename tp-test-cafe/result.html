@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat</title>
+</head>
+<body>
+    <h1>Résultat</h1>
+    <p id="resultat"></p>
+
+    <script>
+        const parametres = new URLSearchParams(window.location.search);
+        const nom = parametres.get("nom") || "";
+
+        document.getElementById("resultat").textContent = nom.toUpperCase();
+    </script>
+</body>
+</html>
